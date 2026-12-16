@@ -1,0 +1,16 @@
+name: Securite
+on: [push, pull_request]
+
+jobs:
+  sast:
+    runs-on: ubuntu-latest
+    container:
+      image: semgrep/semgrep
+    steps:
+      - uses: actions/checkout@v4
+      - name: Scan Semgrep
+        run: semgrep scan --config auto --json --output semgrep-report.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rapport-semgrep
+          path: semgrep-report.json
