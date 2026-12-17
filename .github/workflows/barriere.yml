@@ -1,0 +1,12 @@
+name: Barriere
+on: [push, pull_request]
+
+jobs:
+  barriere-sca:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Installer Grype
+        run: curl -sSfL https://raw.githubusercontent.com/anchore/grype/main/install.sh | sh -s -- -b /usr/local/bin
+      - name: Barriere de securite
+        run: grype dir:. --fail-on critical
